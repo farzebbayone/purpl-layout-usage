@@ -1,0 +1,37 @@
+{% extends "purpl_layout/shell.html" %}
+{% load purpl purpl_layout_icons %}
+
+{% block title %}Dashboard · Task Tracker{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block actions %}
+  {% include "purpl_layout/_search.html" %}
+  <a class="bds-btn bds-btn--sm" href="{% url 'task_new' %}">{% icon "plus" 16 %} New task</a>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+  <div class="col-12 col-md-6 col-xl-3">{% stat_tile "Total tasks" total %}</div>
+  <div class="col-12 col-md-6 col-xl-3">{% stat_tile "In progress" in_progress %}</div>
+  <div class="col-12 col-md-6 col-xl-3">{% stat_tile "Done" done %}</div>
+  <div class="col-12 col-md-6 col-xl-3">{% stat_tile "High priority open" high_priority %}</div>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-xl-8">
+    <section class="bds-card bds-card--sm bds-card--pad-md" aria-labelledby="recent-title">
+      <div class="d-flex align-items-start justify-content-between mb-3">
+        <h2 class="ds-text-lg pl-heading" id="recent-title">Recent tasks</h2>
+        <a class="pl-link ds-text-sm pl-nowrap" href="{% url 'task_list' %}">View all</a>
+      </div>
+      {% include "tasks/_task_table.html" with tasks=recent %}
+    </section>
+  </div>
+  <div class="col-12 col-xl-4">
+    <section class="bds-card bds-card--sm bds-card--pad-md" aria-labelledby="progress-title">
+      <h2 class="ds-text-lg pl-heading mb-3" id="progress-title">Progress</h2>
+      {% progress_bar percent_done label="Tasks completed" %}
+    </section>
+  </div>
+</div>
+{% endblock %}
