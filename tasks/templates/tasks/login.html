@@ -1,0 +1,18 @@
+{% extends "purpl_layout/base.html" %}
+{% load purpl %}
+
+{% block title %}Sign in · Task Tracker{% endblock %}
+
+{% block body %}
+<main class="container">
+  <div class="row justify-content-center pt-5">
+    <div class="col-12 col-md-6 col-lg-4">
+      <section class="bds-card bds-card--sm bds-card--pad-lg" aria-labelledby="signin-title">
+        <h1 class="ds-display-xs pl-heading" id="signin-title">Sign in</h1>
+        <p class="ds-text-sm pl-muted mt-1 mb-4">Use the demo account to open Task Tracker.</p>
+        {% render_form form submit_label="Sign in" %}
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "purpl_layout/shell.html" %}
+{% load purpl purpl_layout_icons %}
+
+{% block title %}All tasks · Task Tracker{% endblock %}
+{% block heading %}All tasks{% endblock %}
+
+{% block actions %}
+  {% include "purpl_layout/_search.html" %}
+  <a class="bds-btn bds-btn--sm" href="{% url 'task_new' %}">{% icon "plus" 16 %} New task</a>
+{% endblock %}
+
+{% block content %}
+<section class="bds-card bds-card--sm bds-card--pad-md" aria-label="Tasks">
+  {% if page_obj.object_list %}
+    {% include "tasks/_task_table.html" with tasks=page_obj.object_list %}
+    <div class="mt-3">{% pagination page_obj show_summary=True %}</div>
+  {% else %}
+    <div class="bds-emptystate bds-emptystate--sm">
+      <div class="bds-emptystate__illustration">{% icon "inbox" 32 %}</div>
+      <h2 class="bds-emptystate__title">No tasks found</h2>
+      <p class="bds-emptystate__desc">{% if query %}Nothing matches “{{ query }}”.{% else %}Create a task to get started.{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

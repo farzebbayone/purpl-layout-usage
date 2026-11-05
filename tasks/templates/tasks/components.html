@@ -1,0 +1,67 @@
+{% extends "purpl_layout/shell.html" %}
+{% load purpl purpl_layout_icons %}
+
+{% block title %}Components · Task Tracker{% endblock %}
+{% block heading %}Components{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-xl-6">
+    <section class="bds-card bds-card--sm bds-card--pad-md h-100" aria-labelledby="buttons-title">
+      <h2 class="ds-text-lg pl-heading mb-3" id="buttons-title">Buttons, toast, modal and menu</h2>
+      <div class="d-flex flex-wrap align-items-center">
+        <button type="button" class="bds-btn bds-btn--sm me-2 mb-2" data-bds-toast="success" data-bds-toast-message="Saved.">Show toast</button>
+        <button type="button" class="bds-btn bds-btn--secondary bds-btn--sm me-2 mb-2" data-bds-open="confirm-delete">Open modal</button>
+        <div class="bds-dropdownmenu me-2 mb-2">
+          <button type="button" class="bds-btn bds-btn--ghost bds-btn--sm" aria-haspopup="menu" aria-expanded="false" aria-controls="task-menu">Menu {% icon "chevron-down" 16 %}</button>
+          <div class="bds-dropdownmenu__panel bds-dropdownmenu__panel--bottom-start" role="menu" id="task-menu" aria-label="Task actions" hidden>
+            <button type="button" class="bds-dropdownmenu__item" role="menuitem" tabindex="-1">Edit</button>
+            <button type="button" class="bds-dropdownmenu__item bds-dropdownmenu__item--danger" role="menuitem" tabindex="-1">Delete</button>
+          </div>
+        </div>
+        <button type="button" class="bds-btn bds-btn--danger bds-btn--sm mb-2">Danger</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-12 col-xl-6">
+    <section class="bds-card bds-card--sm bds-card--pad-md h-100" aria-labelledby="tabs-title">
+      <h2 class="ds-text-lg pl-heading mb-3" id="tabs-title">Tabs</h2>
+      <div class="bds-tabs bds-tabs--underline" role="tablist" aria-label="Task views">
+        <button type="button" class="bds-tab bds-tab--md" role="tab" id="tab-open" aria-selected="true" aria-controls="panel-open" tabindex="0">Open</button>
+        <button type="button" class="bds-tab bds-tab--md" role="tab" id="tab-closed" aria-selected="false" aria-controls="panel-closed" tabindex="-1">Closed</button>
+      </div>
+      <div class="ds-text-sm mt-3" role="tabpanel" id="panel-open" aria-labelledby="tab-open">Tasks that are still open.</div>
+      <div class="ds-text-sm mt-3" role="tabpanel" id="panel-closed" aria-labelledby="tab-closed" hidden>Tasks that are finished.</div>
+    </section>
+  </div>
+
+  <div class="col-12">
+    <section class="bds-card bds-card--sm bds-card--pad-md" aria-labelledby="feedback-title">
+      <h2 class="ds-text-lg pl-heading mb-3" id="feedback-title">Feedback</h2>
+      <div class="mb-2">{% alert "info" "An information message." %}</div>
+      <div class="mb-2">{% alert "success" "A success message." title="Saved" %}</div>
+      <div class="mb-2">{% alert "warning" "A warning message." %}</div>
+      <div class="mb-3">{% alert "error" "An error message." dismissible=True %}</div>
+      <div class="d-flex align-items-center">
+        {% spinner size="sm" %}
+        <span class="ms-3">{% badge_count 5 label="5 new items" %}</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog class="bds-modal bds-modal--sm" id="confirm-delete" aria-labelledby="confirm-delete-title">
+  <div class="bds-modal__inner">
+    <div class="bds-modal__header">
+      <h2 class="bds-modal__title" id="confirm-delete-title">Delete this task?</h2>
+      <button type="button" class="bds-modal__close" aria-label="Close" data-bds-close>{% icon "x" 16 %}</button>
+    </div>
+    <p class="ds-text-sm">This can't be undone.</p>
+    <div class="bds-modal__footer">
+      <button type="button" class="bds-btn bds-btn--secondary bds-btn--sm" data-bds-close>Cancel</button>
+      <button type="button" class="bds-btn bds-btn--danger bds-btn--sm" data-bds-close>Delete</button>
+    </div>
+  </div>
+</dialog>
+{% endblock %}

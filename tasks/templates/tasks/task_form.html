@@ -1,0 +1,15 @@
+{% extends "purpl_layout/shell.html" %}
+{% load purpl %}
+
+{% block title %}New task · Task Tracker{% endblock %}
+{% block heading %}New task{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12 col-lg-8 col-xl-6">
+    <section class="bds-card bds-card--sm bds-card--pad-lg" aria-label="New task">
+      {% render_form form submit_label="Create task" %}
+    </section>
+  </div>
+</div>
+{% endblock %}

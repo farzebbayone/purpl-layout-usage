@@ -1,0 +1,22 @@
+<div class="bds-datatable">
+  <table class="bds-datatable__table">
+    <thead class="bds-datatable__head">
+      <tr>
+        <th class="bds-datatable__th" scope="col">Task</th>
+        <th class="bds-datatable__th" scope="col">Status</th>
+        <th class="bds-datatable__th" scope="col">Priority</th>
+        <th class="bds-datatable__th" scope="col">Due</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr class="bds-datatable__row">
+        <td class="bds-datatable__td">{{ task.title }}</td>
+        <td class="bds-datatable__td pl-nowrap"><span class="bds-tag bds-tag--subtle bds-tag--{{ task.status_color }} bds-tag--sm">{{ task.get_status_display }}</span></td>
+        <td class="bds-datatable__td pl-nowrap"><span class="bds-tag bds-tag--subtle bds-tag--{{ task.priority_color }} bds-tag--sm">{{ task.get_priority_display }}</span></td>
+        <td class="bds-datatable__td pl-nowrap">{{ task.due_date|date:"j M Y"|default:"—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
